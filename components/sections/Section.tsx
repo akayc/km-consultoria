@@ -1,8 +1,9 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { Container } from "@/components/ui/Container";
 import { Backdrop } from "@/components/ui/Backdrop";
+import { ParallaxImage } from "@/components/ui/ParallaxImage";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
 
 type SectionProps = {
   id?: string;
@@ -13,6 +14,10 @@ type SectionProps = {
   imageSide?: "left" | "right";
   tone?: "default" | "surface" | "primary";
   decor?: boolean; // blobs de gradiente + grid de pontos, no lugar do fundo cinza chapado
+  /** sem imagem: título à esquerda, texto à direita (md+) */
+  split?: boolean;
+  /** conteúdo extra abaixo do texto (ex: destaques) */
+  aside?: React.ReactNode;
 };
 
 const tones = {
@@ -30,40 +35,47 @@ export function Section({
   imageSide = "right",
   tone = "default",
   decor = false,
+  split = false,
+  aside,
 }: SectionProps) {
+  const body = (
+    <div className="max-w-xl space-y-5 text-base leading-relaxed opacity-85 md:text-lg">{children}</div>
+  );
+
   return (
     <section
       id={id}
-      className={cn("relative overflow-hidden py-20 md:py-28", tones[tone], decor && "bg-dot-grid")}
+      className={cn("relative isolate overflow-clip py-24 md:py-32", tones[tone], decor && "bg-dot-grid")}
     >
       {decor && <Backdrop />}
 
-      <Container
-        className={cn(
-          image && "grid items-center gap-12 md:grid-cols-2",
-          image && imageSide === "left" && "md:[&>*:first-child]:order-2"
-        )}
-      >
-        <Reveal>
-          <div>
-            {eyebrow && <p className="mb-4 text-sm font-medium opacity-70">{eyebrow}</p>}
-            <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-              {title}
-            </h2>
-            <div className="mt-6 max-w-xl space-y-4 text-base opacity-85">
-              {children}
-            </div>
+      {image ? (
+        <Container className="grid gap-12 md:grid-cols-2 md:gap-16">
+          {/* foto fica presa (sticky) enquanto o texto longo rola */}
+          <div className={cn("md:sticky md:top-28 md:self-start", imageSide === "left" ? "md:order-1" : "md:order-2")}>
+            <ParallaxImage src={image.src} alt={image.alt} className="aspect-[4/5] w-full" />
           </div>
-        </Reveal>
-
-        {image && (
-          <Reveal delay={0.1}>
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
-              <Image src={image.src} alt={image.alt} fill className="object-cover" />
-            </div>
+          <div className={cn("md:py-8", imageSide === "left" ? "md:order-2" : "md:order-1")}>
+            <Reveal>
+              <SectionHeading eyebrow={eyebrow} title={title} />
+            </Reveal>
+            <Reveal delay={0.1} className="mt-8">
+              {body}
+            </Reveal>
+            {aside && <div className="mt-10">{aside}</div>}
+          </div>
+        </Container>
+      ) : (
+        <Container className={cn(split && "grid gap-10 md:grid-cols-[1fr_1.1fr] md:gap-16")}>
+          <Reveal>
+            <SectionHeading eyebrow={eyebrow} title={title} />
           </Reveal>
-        )}
-      </Container>
+          <div className={cn(!split && "mt-8", split && "md:pt-12")}>
+            <Reveal delay={0.1}>{body}</Reveal>
+            {aside && <div className="mt-10">{aside}</div>}
+          </div>
+        </Container>
+      )}
     </section>
   );
 }

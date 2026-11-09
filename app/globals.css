@@ -1,20 +1,26 @@
 @import "tailwindcss";
 
-/* KM Consultoria — paleta extraida da logo (azul institucional + vermelho). */
+/* KM Consultoria — paleta derivada da logo (azul institucional + vermelho do coração),
+   aprofundada num navy "de plantão" para as seções imersivas. */
 :root {
-  --color-bg: #fcfdfe;
-  --color-fg: #102b3d;
-  --color-muted: #526b7a;
-  --color-surface: #eff5f8;
-  --color-border: #d9e5eb;
+  --color-bg: #f5f8fa;
+  --color-fg: #0c2232;
+  --color-muted: #4d6676;
+  --color-surface: #e9f0f4;
+  --color-border: #d3e0e7;
 
   --color-primary: #075d8f;
   --color-primary-foreground: #ffffff;
   --color-accent: #db3b47;
   --color-accent-foreground: #ffffff;
 
-  --font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-body);
+  /* seções escuras (hero, serviços, contato) */
+  --color-ink: #071a27;
+  --color-ink-soft: #0d2a3d;
+  --color-glow: #6fcbf2;
+
+  --font-body: var(--font-figtree), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-bricolage), var(--font-body);
 }
 
 @theme inline {
@@ -27,12 +33,16 @@
   --color-primary-foreground: var(--color-primary-foreground);
   --color-accent: var(--color-accent);
   --color-accent-foreground: var(--color-accent-foreground);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-glow: var(--color-glow);
   --font-display: var(--font-display);
   --font-body: var(--font-body);
 }
 
 @theme {
   --animate-aurora: aurora 60s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
 }
 
 @keyframes aurora {
@@ -44,6 +54,11 @@
   }
 }
 
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 body {
   background: var(--color-bg);
   color: var(--color-fg);
@@ -51,19 +66,32 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-html { scroll-behavior: smooth; }
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
 
-::selection { background: color-mix(in srgb, var(--color-primary) 18%, white); }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+
+::selection { background: color-mix(in srgb, var(--color-primary) 22%, white); }
 
 :focus-visible {
   outline: 3px solid color-mix(in srgb, var(--color-accent) 65%, white);
   outline-offset: 4px;
 }
 
-/* Padrão de pontos sutil — usado em seções com tone="decor" pra tirar o "branco cru" sem depender de fotos de terceiros. */
+/* Padrão de pontos sutil — tira o "branco cru" sem depender de fotos de terceiros. */
 .bg-dot-grid {
   background-image: radial-gradient(color-mix(in srgb, var(--color-primary) 18%, transparent) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+/* Grade fina para as seções escuras. */
+.bg-ink-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 /* Vars cruas usadas pelo aurora-background (substitui o plugin addVariablesForColors do Tailwind v3) */
@@ -79,6 +107,7 @@ html { scroll-behavior: smooth; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

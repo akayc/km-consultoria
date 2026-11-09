@@ -1,10 +1,12 @@
 import Image from "next/image";
-import { Heart, Compass, Target, ShieldCheck, MapPin } from "lucide-react";
+import { Heart, Compass, Target, ShieldCheck } from "lucide-react";
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { Section } from "@/components/sections/Section";
 import { Cards } from "@/components/sections/Cards";
 import { TagList } from "@/components/sections/TagList";
+import { Statement } from "@/components/sections/Statement";
+import { RouteMap } from "@/components/sections/RouteMap";
 import { Team } from "@/components/sections/Team";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
@@ -37,8 +39,9 @@ export default function Home() {
 
       <main>
         <Hero
-          title="Gestão qualificada para fortalecer a saúde pública e privada"
-          description="A KM Consultoria gerencia, organiza e coordena unidades de saúde — hospitais, policlínicas, PSF, UBS, CAPS e demais órgãos — com profissionais qualificados e atendimento humanizado."
+          title="Unidades de saúde bem geridas, pacientes bem atendidos."
+          highlight="pacientes bem atendidos."
+          description="A KM Consultoria gerencia, organiza e coordena hospitais, policlínicas, PSF, UBS, CAPS e demais órgãos de saúde, públicos e privados — com profissionais qualificados e atendimento humanizado."
           primaryCta={{ label: "Falar no WhatsApp", href: `https://wa.me/${WHATSAPP}` }}
           secondaryCta={{ label: "Conhecer a KM", href: "#sobre" }}
           image={{
@@ -46,9 +49,14 @@ export default function Home() {
             alt: "Karina Michelle Oliveira, Diretora Executiva da KM Consultoria",
           }}
           badges={["Consultoria em Serviços Médicos e de Saúde desde 2017"]}
+          stats={[
+            { value: "3", label: "municípios atendidos na Bahia" },
+            { value: "20+", label: "especialidades e serviços" },
+            { value: "8+", label: "anos de atuação" },
+          ]}
         />
 
-        <Section id="sobre" eyebrow="Sobre nós" title="Quem é a KM Consultoria">
+        <Section id="sobre" eyebrow="Sobre nós" title="Quem é a KM Consultoria" split>
           <p>
             A KM Consultoria em Serviços Médicos e de Saúde é uma empresa que
             surgiu no intuito de fortalecer as atividades de apoio à saúde,
@@ -63,28 +71,20 @@ export default function Home() {
           </p>
         </Section>
 
-        <Section
+        <Statement
           id="diferencial"
           eyebrow="Nosso diferencial"
           title="Respostas rápidas e confiáveis para a gestão da saúde"
-          tone="surface"
-        >
-          <p>
-            O mundo contemporâneo exige dos profissionais de saúde respostas
-            rápidas, confiáveis e soluções eficazes para os desafios do dia a
-            dia. Desenvolvemos um trabalho eficiente e qualificado, com
-            equipe de consultoria especializada e preparada para gerenciar,
-            organizar e coordenar unidades de saúde — tais como hospitais,
-            policlínicas, PSF, UBS, CAPS e demais órgãos onde se faz
-            necessário o profissional de gestão qualificada.
-          </p>
-        </Section>
+          text="O mundo contemporâneo exige dos profissionais de saúde respostas rápidas, confiáveis e soluções eficazes para os desafios do dia a dia. Desenvolvemos um trabalho eficiente e qualificado, com equipe de consultoria especializada e preparada para gerenciar, organizar e coordenar unidades de saúde — tais como hospitais, policlínicas, PSF, UBS, CAPS e demais órgãos onde se faz necessário o profissional de gestão qualificada."
+        />
 
         <Cards
           eyebrow="Institucional"
           title="Propósito, visão, missão e valores"
           columns={2}
           decor
+          layout="sticky"
+          tone="surface"
           items={[
             {
               title: "Propósito",
@@ -118,7 +118,8 @@ export default function Home() {
           eyebrow="Serviços"
           title="Terceirização e gestão de profissionais de saúde"
           description="Consultas e exames em diversas especialidades, com profissionais qualificados para atuação em unidades públicas e privadas."
-          tone="surface"
+          tone="dark"
+          ticker
           groups={[
             {
               label: "Prestadores de serviços de saúde",
@@ -158,28 +159,24 @@ export default function Home() {
           ]}
         />
 
-        <Cards
+        <RouteMap
           id="cidades"
           eyebrow="Trajetória"
           title="Onde já atuamos"
-          columns={3}
-          items={[
+          stops={[
             {
               title: "Capim Grosso",
               description: "Consultoria e prestação de serviços na UPA.",
-              icon: MapPin,
             },
             {
               title: "Ourolândia",
               description:
                 "Gerenciamento hospitalar, Atenção Básica e assistência social no Hospital Municipal e na Unidade de Saúde.",
-              icon: MapPin,
             },
             {
               title: "Várzea Nova",
               description:
                 "Serviços médicos, hospitalar, Atenção Básica e Centro de Doenças Respiratórias (Covid-19).",
-              icon: MapPin,
             },
           ]}
         />
