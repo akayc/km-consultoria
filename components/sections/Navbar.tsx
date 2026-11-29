@@ -51,10 +51,7 @@ export function Navbar({ logo, links, ctaLabel, ctaHref }: NavbarProps) {
     <>
       <ScrollProgress />
       <header className="fixed inset-x-0 top-4 z-40 px-4">
-        <motion.div
-          initial={{ y: -24, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        <div
           className={cn(
             "mx-auto flex h-16 w-full max-w-4xl items-center justify-between rounded-full border px-3 pl-5 transition-[background-color,box-shadow,border-color] duration-300",
             scrolled
@@ -101,7 +98,7 @@ export function Navbar({ logo, links, ctaLabel, ctaHref }: NavbarProps) {
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
-        </motion.div>
+        </div>
 
         <AnimatePresence>
           {open && (

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import type { Metadata } from "next";
 import { Heart, Compass, Target, ShieldCheck } from "lucide-react";
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
@@ -9,21 +9,58 @@ import { Statement } from "@/components/sections/Statement";
 import { RouteMap } from "@/components/sections/RouteMap";
 import { Team } from "@/components/sections/Team";
 import { Contact } from "@/components/sections/Contact";
-import { Footer } from "@/components/sections/Footer";
+import { Logo } from "@/components/ui/Logo";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { addressLabel, site } from "@/lib/site";
 
-const WHATSAPP = "5575999845134"; // (75) 9 9984-5134 — confirmar número principal com a Karina
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "/",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+    images: [site.socialImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+    images: [site.socialImage],
+  },
+};
 
-const Logo = () => (
-  <span className="flex items-center gap-2">
-    <Image src="/images/logo.png" alt="KM Consultoria" width={32} height={22} className="h-6 w-auto" />
-    <span className="text-base font-semibold tracking-tight">KM Consultoria</span>
-  </span>
-);
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${site.url}/#organizacao`,
+  name: site.name,
+  legalName: site.legalName,
+  taxID: site.cnpj,
+  url: site.url,
+  description: site.description,
+  logo: `${site.url}/images/logo.png`,
+  telephone: `+${site.whatsapp}`,
+  email: site.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: `${site.address.street}, ${site.address.district}`,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.postalCode,
+    addressCountry: "BR",
+  },
+};
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }}
+      />
       <Navbar
         logo={<Logo />}
         links={[
@@ -42,10 +79,11 @@ export default function Home() {
           title="Unidades de saúde bem geridas, pacientes bem atendidos."
           highlight="pacientes bem atendidos."
           description="A KM Consultoria gerencia, organiza e coordena hospitais, policlínicas, PSF, UBS, CAPS e demais órgãos de saúde, públicos e privados — com profissionais qualificados e atendimento humanizado."
-          primaryCta={{ label: "Falar no WhatsApp", href: `https://wa.me/${WHATSAPP}` }}
+          primaryCta={{ label: "Falar no WhatsApp", href: `https://wa.me/${site.whatsapp}` }}
           secondaryCta={{ label: "Conhecer a KM", href: "#sobre" }}
           image={{
-            src: "/images/karina-hero.png",
+            src: "/images/karina-hero-768.webp",
+            srcSet: "/images/karina-hero-384.webp 384w, /images/karina-hero-480.webp 480w, /images/karina-hero-768.webp 768w",
             alt: "Karina Michelle Oliveira, Diretora Executiva da KM Consultoria",
           }}
           badges={["Consultoria em Serviços Médicos e de Saúde desde 2017"]}
@@ -257,19 +295,14 @@ export default function Home() {
           id="contato"
           title="Fale com a KM Consultoria"
           description="Atendimento a prefeituras, gestão pública e unidades de saúde. Resposta rápida pelo WhatsApp."
-          whatsapp={WHATSAPP}
-          phone="(75) 9 9984-5134"
-          email="karinaenfa20@gmail.com"
-          address="Rua Mon Senhor, nº 380 — Bairro Planaltino, Capim Grosso — BA, CEP 44.645-000"
+          whatsapp={site.whatsapp}
+          phone={site.phone}
+          email={site.email}
+          address={addressLabel}
         />
       </main>
 
-      <Footer
-        logo={<Logo />}
-        tagline="Consultoria em Serviços Médicos e de Saúde"
-        links={[{ label: "Contato", href: "#contato" }]}
-      />
-      <WhatsAppButton phone={WHATSAPP} floating />
+      <WhatsAppButton phone={site.whatsapp} floating />
     </>
   );
 }

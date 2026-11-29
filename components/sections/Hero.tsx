@@ -1,12 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { PulseLine } from "@/components/ui/PulseLine";
-import { StatCounter } from "@/components/ui/StatCounter";
 
 type HeroProps = {
   eyebrow?: string;
@@ -16,7 +14,7 @@ type HeroProps = {
   description: string;
   primaryCta?: { label: string; href: string };
   secondaryCta?: { label: string; href: string };
-  image?: { src: string; alt: string };
+  image?: { src: string; srcSet: string; alt: string };
   badges?: string[];
   stats?: { value: string; label: string }[];
 };
@@ -44,16 +42,7 @@ export function Hero({
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "-12%"]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.7], [1, reduce ? 1 : 0]);
 
-  // quebra o título em palavras; as do trecho `highlight` ganham cor
   const hlStart = highlight ? title.indexOf(highlight) : -1;
-  const words: { text: string; hl: boolean }[] = [];
-  let cursor = 0;
-  for (const w of title.split(" ")) {
-    const start = title.indexOf(w, cursor);
-    cursor = start + w.length;
-    const hl = hlStart >= 0 && start >= hlStart && start < hlStart + (highlight?.length ?? 0);
-    words.push({ text: w, hl });
-  }
 
   return (
     <section
@@ -72,37 +61,20 @@ export function Hero({
       <Container className="relative grid min-h-[100svh] items-end gap-4 pt-28 md:grid-cols-[1.25fr_1fr] md:items-center md:gap-8 md:pb-10 md:pt-28">
         <motion.div style={{ y: textY, opacity: textOpacity }} className="relative z-10 pb-4 md:pb-0">
           {eyebrow && (
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease }}
-              className="mb-5 text-sm font-medium text-white/70"
-            >
-              {eyebrow}
-            </motion.p>
+            <p className="mb-5 text-sm font-medium text-white/70">{eyebrow}</p>
           )}
 
           <h1 className="text-[2.5rem] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-5xl md:text-[3.4rem] lg:text-[4.1rem]">
-            {words.map((w, i) => (
-              <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-                <motion.span
-                  className={w.hl ? "inline-block text-glow" : "inline-block"}
-                  initial={{ y: "105%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.9, delay: 0.1 + i * 0.06, ease }}
-                >
-                  {w.text}
-                  {i < words.length - 1 && " "}
-                </motion.span>
-              </span>
-            ))}
+            {highlight && hlStart >= 0 ? (
+              <>
+                {title.slice(0, hlStart)}
+                <span className="text-glow">{highlight}</span>
+                {title.slice(hlStart + highlight.length)}
+              </>
+            ) : title}
           </h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5, ease }}
-          >
+          <div>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">{description}</p>
 
             {(primaryCta || secondaryCta) && (
@@ -131,13 +103,16 @@ export function Hero({
             )}
 
             {stats && stats.length > 0 && (
-              <div className="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6 [&_p:last-child]:text-white/60">
+              <div className="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6">
                 {stats.map((stat) => (
-                  <StatCounter key={stat.label} value={stat.value} label={stat.label} />
+                  <div key={stat.label}>
+                    <p className="text-2xl font-semibold tracking-tight md:text-3xl">{stat.value}</p>
+                    <p className="mt-1 text-sm text-white/70">{stat.label}</p>
+                  </div>
                 ))}
               </div>
             )}
-          </motion.div>
+          </div>
         </motion.div>
 
         {image && (
@@ -158,21 +133,17 @@ export function Hero({
               className="absolute right-[6%] top-[14%] h-20 w-20 rounded-full border-[8px] border-accent/80 md:h-28 md:w-28 md:border-[10px]"
             />
             <motion.div style={{ y: imageY }} className="absolute inset-0">
-              <motion.div
-                initial={{ opacity: 0, y: 60 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.1, delay: 0.2, ease }}
-                className="absolute inset-0"
-              >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  priority
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-contain object-bottom drop-shadow-[0_30px_40px_rgba(0,0,0,0.45)]"
-                />
-              </motion.div>
+              {/* eslint-disable-next-line @next/next/no-img-element -- WebPs responsivos pré-gerados para o LCP. */}
+              <img
+                src={image.src}
+                srcSet={image.srcSet}
+                sizes="(min-width: 768px) min(40vw, 28rem), (min-width: 640px) 20rem, min(calc(100vw - 3rem), 16.5rem)"
+                alt={image.alt}
+                width={768}
+                height={1216}
+                fetchPriority="high"
+                className="h-full w-full object-contain object-bottom md:drop-shadow-[0_30px_40px_rgba(0,0,0,0.45)]"
+              />
             </motion.div>
             {/* funde a base da foto com o fundo */}
             <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink to-transparent" />
