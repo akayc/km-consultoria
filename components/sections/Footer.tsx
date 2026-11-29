@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { addressLabel, privacyPath, site, termsPath } from "@/lib/site";
+import { addressLabel, site } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 
@@ -20,10 +20,8 @@ export function Footer() {
             </a>
           </div>
 
-          <nav aria-label="Links do rodapé" className="flex flex-wrap items-start gap-x-6 gap-y-3">
+          <nav aria-label="Links do rodapé">
             <Link href="/#contato" className="underline underline-offset-4 hover:text-fg">Contato</Link>
-            <Link href={privacyPath} className="underline underline-offset-4 hover:text-fg">Política de privacidade</Link>
-            <Link href={termsPath} className="underline underline-offset-4 hover:text-fg">Termos de uso</Link>
           </nav>
         </div>
 
